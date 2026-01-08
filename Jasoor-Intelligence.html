@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Intelligence | Jasoor Ventures</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8FAFC; color: #1E293B; }
+        .chart-container { position: relative; width: 100%; max-width: 600px; margin-left: auto; margin-right: auto; height: 300px; max-height: 400px; }
+        @media (min-width: 768px) { .chart-container { height: 350px; } }
+        .active-tab { @apply border-indigo-600 text-indigo-600 font-bold; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .linkedin-link { @apply text-indigo-600 hover:text-indigo-800 transition-colors flex items-center gap-1; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 bg-indigo-900 rounded flex items-center justify-center text-white font-bold text-xs">JV</div>
+                    <h1 class="text-lg font-bold text-slate-900">Jasoor <span class="text-indigo-600">Intelligence</span></h1>
+                </div>
+                <div class="flex items-center gap-4">
+                    <span class="text-[10px] font-bold px-2 py-1 bg-indigo-50 text-indigo-700 rounded uppercase tracking-widest border border-indigo-100 font-mono italic">Revised Data: Jan 2026</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tabbed Navigation -->
+    <nav class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-8 overflow-x-auto">
+                <button onclick="switchTab('overview')" id="btn-overview" class="nav-btn active-tab border-b-2 py-4 px-1 text-sm whitespace-nowrap">Investor Overview</button>
+                <button onclick="switchTab('mix')" id="btn-mix" class="nav-btn border-b-2 border-transparent py-4 px-1 text-sm text-slate-500 hover:text-slate-700 whitespace-nowrap">Portfolio & Round Analysis</button>
+                <button onclick="switchTab('tactical')" id="btn-tactical" class="nav-btn border-b-2 border-transparent py-4 px-1 text-sm text-slate-500 hover:text-slate-700 whitespace-nowrap">Sara Ebeid & Strategic Cues</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full font-sans">
+
+        <!-- SECTION 1: OVERVIEW -->
+        <div id="overview" class="tab-content active animate-fade-in">
+            <div class="max-w-3xl mb-10 text-slate-600 leading-relaxed">
+                Jasoor Ventures (Founded 2024) is an institutional VC based in Abu Dhabi. Their portfolio indicates a focus on <strong>Regional Technology Transformation</strong>. For LeadsMart, the primary value is their <strong>ADGM setup</strong> and their appetite for leading and participating in rounds between <strong>$3.2M and $7.5M</strong> within the MENAPT region.
+            </div>
+
+            <!-- Dashboard Scorecard -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-2">Stage Fit</div>
+                    <div class="text-xl font-bold text-indigo-900">Seed - Series A</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Institutional participation focus.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-2">Geo Mandate</div>
+                    <div class="text-xl font-bold text-indigo-900">MENAPT Only</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Egypt and UAE core alignment.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-2">Fund Setup</div>
+                    <div class="text-xl font-bold text-indigo-900">ADGM Registered</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Shared corporate language.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="text-xs font-bold text-slate-400 uppercase mb-2">Round Velocity</div>
+                    <div class="text-xl font-bold text-indigo-900">High Conviction</div>
+                    <p class="text-[10px] text-slate-500 mt-1">Lead role in 60% of investments.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-white rounded-2xl border border-slate-200 p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                        <span class="w-1.5 h-6 bg-indigo-600 rounded"></span>
+                        Strategic Investment Thesis
+                    </h3>
+                    <div class="space-y-5">
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 text-sm font-bold">1</div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-slate-800">Operational Transformation</h4>
+                                <p class="text-xs text-slate-600 mt-1">Backing companies that digitize fragmented operations (e.g., eMushrif for logistics, TapSense for POS).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 text-sm font-bold">2</div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-slate-800">GCC Corridor Focus</h4>
+                                <p class="text-xs text-slate-600 mt-1">Heavy interest in startups scaling from Levant/North Africa into the UAE and Saudi markets.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-8 h-8 rounded-full bg-indigo-50 flex items-center justify-center text-indigo-600 text-sm font-bold">3</div>
+                            <div class="flex-grow">
+                                <h4 class="font-bold text-sm text-slate-800">Value Beyond Capital</h4>
+                                <p class="text-xs text-slate-600 mt-1">Explicit offering of GTM strategy and product guidance for regional expansion.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200 p-8">
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 text-center">UAE Strategic Alignment</h3>
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-4 bg-slate-50 rounded-lg text-[10px] text-slate-500 leading-relaxed italic">
+                        *Analysis: LeadsMart’s UAE focus and ADGM status create 90%+ alignment with Jasoor's mandate. Kenya is excluded from this scoring as it is outside MENAPT.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: PORTFOLIO MIX -->
+        <div id="mix" class="tab-content animate-fade-in">
+            <div class="max-w-3xl mb-8 text-slate-600 leading-relaxed">
+                Jasoor has disclosed 5 key investments across MENAPT. Their participation patterns show they favor rounds between <strong>$3.2M and $7.5M</strong>. LeadsMart represents the "Missing Piece" in their PropTech cluster, matching the software-complexity profile of their existing SaaS and Data Infrastructure plays.
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-10">
+                <div class="bg-white rounded-2xl border border-slate-200 p-8 flex flex-col items-center">
+                    <h3 class="text-lg font-bold text-slate-900 mb-6">Disclosed Portfolio Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="mixChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Table for Disclosed Rounds -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                    <table class="w-full text-left text-xs">
+                        <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="px-4 py-3 uppercase">Company</th>
+                                <th class="px-4 py-3 uppercase">Total Round</th>
+                                <th class="px-4 py-3 uppercase">Jasoor Role</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100">
+                            <tr>
+                                <td class="px-4 py-3 font-bold">eMushrif</td>
+                                <td class="px-4 py-3">$7.5M (Series A)</td>
+                                <td class="px-4 py-3 text-indigo-600 font-bold">Lead</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold">TapSense</td>
+                                <td class="px-4 py-3">$5.0M (Seed)</td>
+                                <td class="px-4 py-3 text-indigo-600 font-bold">Lead</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold">44.01</td>
+                                <td class="px-4 py-3">$5.0M (Series A)</td>
+                                <td class="px-4 py-3 text-slate-500">Participant</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold">KitchenomiKs</td>
+                                <td class="px-4 py-3">$3.2M (Seed)</td>
+                                <td class="px-4 py-3 text-indigo-600 font-bold">Lead</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold">Byanat</td>
+                                <td class="px-4 py-3">Undisclosed (Seed)</td>
+                                <td class="px-4 py-3 text-slate-500">Participant</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="p-3 bg-indigo-50 text-[10px] text-indigo-800 italic">
+                        Note: Jasoor's individual ticket sizes are typically not publicly disclosed.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Synergy Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-l-4 border-indigo-600">
+                    <h4 class="font-bold text-slate-800 text-sm mb-2 uppercase">Data & Automation</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Like <strong>Byanat</strong>, LeadsMart uses AI-powered analytics to scale manual operations. Position as "Sales Analytics Infrastructure."</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-l-4 border-indigo-400">
+                    <h4 class="font-bold text-slate-800 text-sm mb-2 uppercase">SaaS Productivity</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Similar to <strong>TapSense</strong>, LeadsMart provides the core operating software for a high-volume industry.</p>
+                </div>
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm border-l-4 border-indigo-200">
+                    <h4 class="font-bold text-slate-800 text-sm mb-2 uppercase">IoT & Movement</h4>
+                    <p class="text-xs text-slate-600 leading-relaxed">Parallel to <strong>eMushrif</strong>, we manage complex real-world data points (leads) into a digital dashboard.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 3: TACTICAL BRIEFING -->
+        <div id="tactical" class="tab-content animate-fade-in">
+            
+            <!-- Focus Profile: Sara Ebaid -->
+            <div class="bg-indigo-900 rounded-2xl p-8 text-white mb-10 relative overflow-hidden shadow-lg">
+                <div class="absolute right-0 top-0 w-64 h-64 bg-white/5 rounded-full -mt-20 -mr-20"></div>
+                <div class="relative z-10">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+                        <div>
+                            <span class="text-indigo-300 text-[10px] font-bold uppercase tracking-widest font-mono">Primary Meeting Contact</span>
+                            <h2 class="text-3xl font-bold mt-1">Sara Ebaid</h2>
+                            <p class="text-indigo-200 text-sm mt-1">Investment Manager @ Jasoor Ventures</p>
+                        </div>
+                        <a href="https://www.linkedin.com/in/sara-ebeid-55460810b/" target="_blank" class="mt-4 md:mt-0 flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg text-sm transition-colors border border-white/20 font-medium">
+                            Verified Profile
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-indigo-50">
+                        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-xs uppercase mb-2 text-indigo-300 tracking-wider">Analysis Style</h4>
+                            <p class="text-xs leading-relaxed">Sara has deep experience in MENA investment research. She acts as the <strong>Analytical Gatekeeper</strong>. Focus heavily on <strong>Retention (98%)</strong> and <strong>MoM Growth (60%)</strong> to validate that the model works before you talk about vision.</p>
+                        </div>
+                        <div class="bg-white/5 p-5 rounded-xl border border-white/10">
+                            <h4 class="font-bold text-xs uppercase mb-2 text-indigo-300 tracking-wider">Strategic UAE Focus</h4>
+                            <p class="text-xs leading-relaxed">Frame the UAE as the "Transactional Capital" where your Egypt hub provides the engineering efficiency. She needs to see that LeadsMart can dominate the Abu Dhabi/Dubai brokerage tech stack.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Intelligence -->
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm mb-10">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-50 text-slate-500 font-bold border-b border-slate-200">
+                        <tr>
+                            <th class="px-6 py-4 uppercase text-[10px] tracking-widest">Team Member</th>
+                            <th class="px-6 py-4 uppercase text-[10px] tracking-widest">Profile Link</th>
+                            <th class="px-6 py-4 uppercase text-[10px] tracking-widest">Meeting Cues</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-slate-600">
+                        <tr>
+                            <td class="px-6 py-4"><span class="font-bold text-slate-800 block">Moosa Al Raeesi</span><span class="text-[10px]">VC Investments</span></td>
+                            <td class="px-6 py-4"><a href="https://www.linkedin.com/in/moosaalraeesi/" target="_blank" class="linkedin-link text-[10px] font-bold">linkedin.com/in/moosaalraeesi/</a></td>
+                            <td class="px-6 py-4 text-[11px] font-medium text-indigo-700">Expect questions on regional scalability and "Why Now" in the MENA PropTech space.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4"><span class="font-bold text-slate-800 block">Marwa Al Ajmi</span><span class="text-[10px]">Portfolio Manager</span></td>
+                            <td class="px-6 py-4"><a href="https://www.linkedin.com/in/marwa-alajmi/" target="_blank" class="linkedin-link text-[10px] font-bold">linkedin.com/in/marwa-alajmi/</a></td>
+                            <td class="px-6 py-4 text-[11px] font-medium text-indigo-700">Discuss how Jasoor’s regional network can accelerate your UAE GTM hiring.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-6 py-4"><span class="font-bold text-slate-800 block">Khaled Albadi</span><span class="text-[10px]">Venture Capitalist</span></td>
+                            <td class="px-6 py-4"><a href="https://www.linkedin.com/in/khalad-albadi-270022153/" target="_blank" class="linkedin-link text-[10px] font-bold">linkedin.com/in/khalad-albadi-270022153/</a></td>
+                            <td class="px-6 py-4 text-[11px] font-medium text-indigo-700">Mention ADGM and ecosystem synergies. He is the bridge to Abu Dhabi institutional networks.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- UAE Guidance -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-emerald-50 rounded-2xl border border-emerald-100 p-8 shadow-sm">
+                    <h4 class="font-bold text-emerald-800 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span> THE UAE PITCH (DO'S)
+                    </h4>
+                    <ul class="space-y-4 text-xs text-emerald-900">
+                        <li class="flex items-start gap-2"><span>✓</span> <span><strong>Lead with ADGM:</strong> Mention your incorporation status early to establish institutional trust.</span></li>
+                        <li class="flex items-start gap-2"><span>✓</span> <span><strong>Show Market Domination:</strong> Explain how your AI agent de-risks UAE brokerages by automating lead qualification.</span></li>
+                        <li class="flex items-start gap-2"><span>✓</span> <span><strong>The MENAPT Narrative:</strong> Frame Egypt as your cost-effective operational engine that enables massive margins in the UAE.</span></li>
+                    </ul>
+                </div>
+                <div class="bg-red-50 rounded-2xl border border-red-100 p-8 shadow-sm">
+                    <h4 class="font-bold text-red-800 mb-4 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-red-500"></span> THE GEO TRAPS (DON'TS)
+                    </h4>
+                    <ul class="space-y-4 text-xs text-red-900">
+                        <li class="flex items-start gap-2"><span>×</span> <span><strong>Avoid Kenya Focus:</strong> Kenya is outside the MENAPT corridor. Present it only as a future opportunistic phase if asked. Focus 100% on UAE/Egypt.</span></li>
+                        <li class="flex items-start gap-2"><span>×</span> <span><strong>Don't Obscure Data:</strong> Sara is an analyst. Do not hide churn or CAC metrics. Present them with confidence as they are your biggest strength.</span></li>
+                        <li class="flex items-start gap-2"><span>×</span> <span><strong>No "Agency" Language:</strong> LeadsMart is a <strong>Technology Transformation</strong>, not a marketing agency. Use "SaaS" and "Infrastructure" terminology.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-8">
+        <div class="max-w-7xl mx-auto px-4 text-center text-[10px] text-slate-400 font-bold tracking-widest uppercase font-mono">
+            Confidential Briefing • Leadsmart Pre-Series A • Jasoor Ventures Target
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active-tab');
+                btn.classList.add('border-transparent', 'text-slate-500');
+            });
+            document.getElementById('btn-' + tabId).classList.remove('border-transparent', 'text-slate-500');
+            document.getElementById('btn-' + tabId).classList.add('active-tab');
+
+            if(tabId === 'mix') { renderMixChart(); }
+        }
+
+        function renderRadarChart() {
+            const ctx = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['UAE Strategic Fit', 'MENAPT Focus', 'Round Size ($3.5M)', 'ADGM Institutional', 'AI Transformation'],
+                    datasets: [{
+                        label: 'LeadsMart Alignment',
+                        data: [98, 100, 95, 98, 90],
+                        backgroundColor: 'rgba(79, 70, 229, 0.2)',
+                        borderColor: '#4F46E5',
+                        pointBackgroundColor: '#4F46E5',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: { r: { beginAtZero: true, max: 100, ticks: { display: false } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        let mixChartInstance = null;
+        function renderMixChart() {
+            if(mixChartInstance) return;
+            const ctx = document.getElementById('mixChart').getContext('2d');
+            mixChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Oman Focus (60%)', 'Jordan (20%)', 'Saudi Arabia (20%)'],
+                    datasets: [{
+                        data: [3, 1, 1], // Based on 5 disclosed companies
+                        backgroundColor: ['#312E81', '#4338CA', '#6366F1'],
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { 
+                            position: 'bottom', 
+                            labels: { boxWidth: 10, font: { size: 10 }, padding: 15 } 
+                        } 
+                    }
+                }
+            });
+        }
+
+        window.onload = function() { renderRadarChart(); };
+    </script>
+</body>
+</html>
+
